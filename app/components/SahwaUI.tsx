@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import {useEffect,useRef,useState} from "react";
+import {useEffect,useId,useRef,useState} from "react";
 import {Moon,Sun,Globe2,Menu,X,ArrowUpRight} from "lucide-react";
 import {usePreferences} from "./Preferences";
 
@@ -52,21 +52,22 @@ export function SiteHeader(){
 export function SiteFooter(){const {lang}=usePreferences();return <footer className="sahwa-footer"><div><b>صحوة · Sahwa</b><p>{lang==="ar"?"ذاكرة عملية وقيم تبني الحياة المشتركة.":"Mémoire vivante, pratiques et valeurs pour une vie commune plus juste."}</p></div><div className="footer-links"><Link href="/bibliotheque">Bibliothèque</Link><Link href="/outils">Outils</Link><Link href="/tests">Évaluations</Link><Link href="/forum">Forum</Link></div><small>© {new Date().getFullYear()} Sahwa · {lang==="ar"?"مشروع مدني مستقل":"Projet citoyen indépendant"}</small></footer>}
 
 export function Cartoon({variant=0}:{variant?:number}){
+ const uid=useId().replace(/:/g,"");
  const scene=((variant%4)+4)%4;
  const label=["Une famille échange autour d'une table","Un couple dialogue calmement","Une grand-mère transmet un récit","Un voisinage partage un geste solidaire"][scene];
  return <div className={`cartoon-frame sahwa-art scene-${scene}`}>
  <svg viewBox="0 0 520 330" role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
  <defs>
-  <linearGradient id="sahwa-sky" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#f9e9c9"/><stop offset="1" stopColor="#f4d9b8"/></linearGradient>
-  <linearGradient id="sahwa-blue" x1="0" x2="1"><stop stopColor="#0b5678"/><stop offset="1" stopColor="#2c88a4"/></linearGradient>
-  <linearGradient id="sahwa-terracotta" x1="0" x2="1"><stop stopColor="#ad493d"/><stop offset="1" stopColor="#d56c52"/></linearGradient>
-  <pattern id="sahwa-tile" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 2L20 11 11 20 2 11Z" fill="none" stroke="#d2ad76" strokeWidth="1.2" opacity=".55"/></pattern>
-  <filter id="sahwa-soft"><feGaussianBlur stdDeviation="9"/></filter>
+  <linearGradient id={uid+"-sky"} x1="0" x2="1" y1="0" y2="1"><stop stopColor="#f9e9c9"/><stop offset="1" stopColor="#f4d9b8"/></linearGradient>
+  <linearGradient id={uid+"-blue"} x1="0" x2="1"><stop stopColor="#0b5678"/><stop offset="1" stopColor="#2c88a4"/></linearGradient>
+  <linearGradient id={uid+"-terra"} x1="0" x2="1"><stop stopColor="#ad493d"/><stop offset="1" stopColor="#d56c52"/></linearGradient>
+  <pattern id={uid+"-tile"} width="22" height="22" patternUnits="userSpaceOnUse"><path d="M11 2L20 11 11 20 2 11Z" fill="none" stroke="#d2ad76" strokeWidth="1.2" opacity=".55"/></pattern>
+  <filter id={uid+"-soft"}><feGaussianBlur stdDeviation="9"/></filter>
  </defs>
- <rect width="520" height="330" rx="24" fill="url(#sahwa-sky)"/>
+ <rect width="520" height="330" rx="24" fill={`url(#${uid}-sky)`}/>
  <circle cx="420" cy="62" r="43" fill="#fff6d9" opacity=".88"/>
  <path d="M0 246Q110 220 210 244T520 238V330H0Z" fill="#d6b17d"/>
- <path d="M0 270H520V330H0Z" fill="url(#sahwa-tile)" opacity=".65"/>
+ <path d="M0 270H520V330H0Z" fill={`url(#${uid}-tile)`} opacity=".65"/>
  <path d="M28 228V88Q28 38 79 38H155Q206 38 206 88V228Z" fill="#f8f2e6" stroke="#d8c7a5" strokeWidth="4"/>
  <path d="M52 226V98Q52 61 87 61H147Q181 61 181 98V226Z" fill="#1b6889"/>
  <path d="M68 225V111Q68 80 97 80H138Q165 80 165 111V225Z" fill="#2c87a2"/>
@@ -74,7 +75,7 @@ export function Cartoon({variant=0}:{variant?:number}){
  <path d="M0 245Q30 210 56 245M4 238Q24 207 42 232" stroke="#527b51" strokeWidth="7" fill="none" strokeLinecap="round"/>
  <path d="M15 212Q0 179 27 164Q42 196 15 212M33 220Q38 185 69 186Q61 215 33 220" fill="#63885c"/>
  {scene===0&&<>
-  <ellipse cx="290" cy="266" rx="155" ry="20" fill="#9f7656" opacity=".23" filter="url(#sahwa-soft)"/>
+  <ellipse cx="290" cy="266" rx="155" ry="20" fill="#9f7656" opacity=".23" filter={`url(#${uid}-soft)`}/>
   <path d="M205 230Q205 184 261 184Q317 184 317 230V267H205Z" fill="#ad5a45"/>
   <path d="M196 269H330L315 284H209Z" fill="#80523e"/>
   <g transform="translate(212 73)"><path d="M-6 65Q-7 26 24 26Q55 26 56 65V137H-6Z" fill="#24769a"/><circle cx="24" cy="4" r="25" fill="#c98261"/><path d="M0 -4Q-6 -37 25 -34Q53 -30 50 1Q31 -18 2 0" fill="#e6dfd2"/><path d="M14 13Q25 22 36 12" fill="none" stroke="#74483a" strokeWidth="3" strokeLinecap="round"/></g>
