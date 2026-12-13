@@ -1,3 +1,5 @@
-import type { Metadata } from "next"; import "./globals.css";
-export const metadata: Metadata = {title:"Identité tunisienne | الهوية التونسية",description:"Un espace de mémoire, de transmission et de débat pour toutes les Tunisiennes et tous les Tunisiens."};
-export default function RootLayout({children}:{children:React.ReactNode}) { return <html lang="fr"><body>{children}</body></html>; }
+import type {Metadata} from "next";
+import "./globals.css";
+import {PreferencesProvider} from "./components/Preferences";
+export const metadata:Metadata={title:"Sahwa | صحوة — La mémoire vivante de la société tunisienne",description:"Sahwa rassemble des pratiques familiales, des valeurs de respect, des récits de mémoire et des outils de dialogue pour toutes les générations tunisiennes."};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="fr"><body><PreferencesProvider>{children}</PreferencesProvider></body></html>}
