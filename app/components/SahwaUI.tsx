@@ -38,7 +38,7 @@ export function SiteHeader(){
   <Link href="/" className="sahwa-brand" aria-label="Sahwa — accueil">
    <span className="brand-mark">صحوة</span><span className="brand-name">Sahwa</span>
   </Link>
-  <nav id="sahwa-navigation" className={`sahwa-nav ${menuOpen?"is-open":""}`} aria-label={ar?"التنقل الرئيسي":"Navigation principale"} aria-hidden={!menuOpen&&typeof window!=="undefined"&&window.matchMedia("(max-width: 1024px)").matches}>
+  <nav id="sahwa-navigation" className={`sahwa-nav ${menuOpen?"is-open":""}`} aria-label={ar?"التنقل الرئيسي":"Navigation principale"}>
    {nav.map(([href,title])=><Link key={href} href={href} onClick={()=>setMenuOpen(false)} aria-current={pathname===href?"page":undefined}>{title[lang]||title.fr}<ArrowUpRight className="nav-link-arrow" size={13}/></Link>)}
   </nav>
   <div className="header-actions">
