@@ -1,0 +1,3 @@
+@import "tailwindcss";
+:root{--ink:#17201d;--muted:#68736d;--paper:#f7f5ef;--red:#c62835;--line:#e8e3d8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"Noto Sans Arabic",sans-serif}a{color:inherit;text-decoration:none}.container{width:min(1160px,calc(100% - 40px));margin-inline:auto}.serif{font-family:Georgia,serif}.arabic{font-family:Arial,"Noto Naskh Arabic",sans-serif}
