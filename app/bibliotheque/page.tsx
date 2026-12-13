@@ -1,5 +1,6 @@
 "use client";
 import {useMemo,useState} from "react";
+import Link from "next/link";
 import {Search,ArrowUpRight,BookOpen,Archive,ShieldCheck,Filter} from "lucide-react";
 import {SiteHeader,SiteFooter,Cartoon} from "../components/SahwaUI";
 import {usePreferences} from "../components/Preferences";
